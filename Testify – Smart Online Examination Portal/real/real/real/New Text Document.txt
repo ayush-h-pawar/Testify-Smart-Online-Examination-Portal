@@ -1,0 +1,50 @@
+<?php
+session_start();
+include_once 'dbConnection.php';
+
+// Check if the start time is set in session
+if (!isset($_SESSION['start_time'])) {
+    header("Location: ayush1.php"); // Redirect to test page if start time is not set
+    exit();
+}
+
+// Calculate time remaining
+$test_duration = 60 * 30; // 30 minutes
+$elapsed_time = time() - $_SESSION['start_time'];
+$time_remaining = $test_duration - $elapsed_time;
+$time_remaining = max(0, $time_remaining); // Ensure time remaining is not negative
+
+// Initialize variables to count correct and wrong answers
+$correct_answers = 0;
+$wrong_answers = 0;
+
+// Loop through submitted answers to check correctness
+foreach ($_POST as $key => $value) {
+    if (strpos($key, 'answer_') !== false) { // Check if the input is an answer
+        $question_id = str_replace('answer_', '', $key);
+        $correct_option_key = 'correct_option_' . $question_id;
+        $correct_option = $_POST[$correct_option_key];
+        if ($value == $correct_option) {
+            $correct_answers++; // Increment correct answers count
+        } else {
+            $wrong_answers++; // Increment wrong answers count
+        }
+    }
+}
+
+// Calculate the score based on correct and wrong answers (if needed)
+$score = $correct_answers; // For example, you might want to assign 1 point for each correct answer
+
+// You can now store the scores or display them as needed
+echo "Total Correct Answers: $correct_answers<br>";
+echo "Total Wrong Answers: $wrong_answers<br>";
+
+// Optionally, you can display the score
+echo "Your Score: $score"; // This line might be adjusted based on your scoring system
+
+// Clear session variables
+unset($_SESSION['start_time']);
+
+// You may want to store the scores in the database or perform other actions here
+
+?>

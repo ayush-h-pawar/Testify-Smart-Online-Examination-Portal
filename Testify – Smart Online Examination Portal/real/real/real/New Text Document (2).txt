@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CWIT</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="css/bootstrap-theme.min.css"/>    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/font.css">
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <script src="js/bootstrap.min.js" type="text/javascript"></script>
+    <link href='http://fonts.googleapis.com/css?family=Roboto:400,700,300' rel='stylesheet' type='text/css'>
+    <script>
+        // JavaScript function to start the timer
+        function startTimer(duration, display) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = 0;
+                    document.forms["quizForm"].submit(); // Submit the form when time is up
+                }
+            }, 1000);
+        }
+
+        // Execute when the document is ready
+        $(document).ready(function () {
+            var twentyMinutes = 60 * 20; // 20 minutes timer
+            var display = document.querySelector('#timerDisplay');
+            startTimer(twentyMinutes, display);
+        });
+    </script>
+</head>
+<body style="background:#eee;">
+    <div class="header">
+        <div class="row">
+            <div class="col-lg-6">
+                <span class="logo">Cusrow Wadia Institute Of Technology</span>
+            </div>
+            <?php
+            include_once 'dbConnection.php';
+            session_start();
+            $email=$_SESSION['email'];
+            if(!(isset($_SESSION['email']))){
+                header("location:index.php");
+            } else {
+                $name = $_SESSION['name'];
+                include_once 'dbConnection.php';
+                echo '<span class="pull-right top title1"><span class="log1"><span class="glyphicon glyphicon-user" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;&nbsp;Hello,</span> <a href="account.php" class="log log1">'.$name.'</a>&nbsp;|&nbsp;<a href="logout.php?q=account.php" class="log"><span class="glyphicon glyphicon-log-out" aria-hidden="true"></span>&nbsp;Signout</button></a></span>';
+            }
+            ?>
+        </div>
+    </div>
+
+    <!-- Navigation menu -->
+    <nav class="navbar navbar-default title1">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="dash.php?q=0"><b>CWIT</b></a>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li <?php if(@$_GET['q']==0) echo'class="active"'; ?>><a href="dash.php?q=0">Home<span class="sr-only">(current)</span></a></li>
+                    <li <?php if(@$_GET['q']==1) echo'class="active"'; ?>><a href="dash.php?q=1">User</a></li>
+                    <li <?php if(@$_GET['q']==2) echo'class="active"'; ?>><a href="dash.php?q=2">Question Bank</a></li>
+                    <li class="dropdown <?php if(@$_GET['q']==4 || @$_GET['q']==5) echo'active"'; ?>">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Quiz<span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="dash.php?q=4">Add Quiz</a></li>
+                            <li><a href="dash.php?q=5">Remove Quiz</a></li>
+                        </ul>
+                    </li>
+                    <li class="pull-right">
+                        <a href="logout.php?q=account.php"><span class="glyphicon glyphicon-log-out" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;&nbsp;Signout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Navigation menu closed -->
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- Display timer -->
+                <div>
+                    Time remaining: <span id="timerDisplay">20:00</span>
+                </div>
+                <!-- Form for quiz -->
+                <form id="quizForm" method="post" action="submit_quiz.php">
+                    <?php
+                    // Fetch random questions from the database
+                    $result = mysqli_query($con, "SELECT * FROM mcq_questions ORDER BY RAND() LIMIT 10") or die('Error');
+                    $question_number = 1; // Initialize question number counter
+
+                    // Loop through each question and display it
+                    while ($row = mysqli_fetch_array($result)) {
+                        echo '<p><strong>Question ' . $question_number . ': </strong>' . $row["question_text"] . '</p>';
+                        echo '<input type="hidden" name="question_id[]" value="' . $row["question_id"] . '">'; // Hidden input for question ID
+                        echo '<input type="hidden" name="correct_option[]" value="' . $row["correct_option"] . '">'; // Hidden input for correct option
+                        echo '<label>Correct Option: ' . getCorrectOptionLabel($row) . '</label><br>'; // Display correct option label
+                        echo '<input type="radio" name="answer_' . $row["question_id"] . '" value="a"> ' . $row["option_a"] . '<br>';
+                        echo '<input type="radio" name="answer_' . $row["question_id"] . '" value="b"> ' . $row["option_b"] . '<br>';
+                        echo '<input type="radio" name="answer_' . $row["question_id"] . '" value="c"> ' . $row["option_c"] . '<br>';
+                        echo '<input type="radio" name="answer_' . $row["question_id"] . '" value="d"> ' . $row["option_d"] . '<br><br>';
+                        $question_number++; // Increment question number counter
+                    }
+
+                    // Function to get the correct option label
+                    function getCorrectOptionLabel($row) {
+                        $correctOption = $row["correct_option"];
+                        switch ($correctOption) {
+                            case 'a':
+                                return $row["option_a"];
+                            case 'b':
+                                return $row["option_b"];
+                            case 'c':
+                                return $row["option_c"];
+                            case 'd':
+                                return $row["option_d"];
+                            default:
+                                return 'Unknown';
+                        }
+                    }
+                    ?>
+                    <!-- Submit button -->
+                    <input type="submit" value="Submit Test">
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
