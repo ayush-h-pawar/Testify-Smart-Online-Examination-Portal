@@ -31,7 +31,8 @@ EduVise is a web-based application designed to simplify the college admission pr
 3. Open **phpMyAdmin** and create a new database (e.g., `eduvise`).
 4. Import the provided SQL file into the database.
 5. Update database credentials in `dbConnection.php` if required.
-
+6. Start **Apache** and **MySQL** services from XAMPP.
+7. Open a browser and run the project using: 
 
 ---
 
@@ -62,7 +63,4 @@ Computer Science Engineering Student
 
 ## 📌 Note
 
-This project is developed for **academic and learning purposes**, demonstrating full-stack web development and AI-integrated system design concepts.
-
-6. Start **Apache** and **MySQL** services from XAMPP.
-7. Open a browser and run the project using:  
+This project is developed for **academic and learning purposes**, demonstrating full-stack web development and AI-integrated system design concepts. 
