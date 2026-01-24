@@ -32,7 +32,7 @@ Testify is a web-based **Online Examination Portal** developed to automate and s
 4. Import the provided SQL file into the database.
 5. Update database credentials in `dbConnection.php` if required.
 6. Start **Apache** and **MySQL** from XAMPP.
-7. Open a browser and run:
+7. Open a browser and run.
 
 ---
 
