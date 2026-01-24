@@ -34,6 +34,8 @@ Testify is a web-based **online examination portal** designed to automate and si
 ```php
 $conn = mysqli_connect("localhost", "root", "", "testify");
 
+---
+
 🎯 Use Case
 
 Testify helps institutions and educators to:
