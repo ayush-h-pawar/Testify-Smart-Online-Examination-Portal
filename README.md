@@ -1,66 +1,68 @@
-# 📘 EDUVISE – AI-Based Unified College Admission Platform
+# 🧠 Testify – Smart Online Examination Portal
 
-EduVise is a web-based application designed to simplify the college admission process by providing a **unified platform** for searching, comparing, and applying to colleges. The system leverages **AI-powered recommendation logic** to help students make informed academic decisions based on preferences such as courses, eligibility, and institutional criteria.
+Testify is a web-based **online examination portal** designed to automate and simplify the process of conducting exams. The system enables administrators to create and manage quizzes, while students can securely attempt exams and view results instantly. It is built to reduce manual effort, improve accuracy, and ensure a smooth online assessment experience.
 
 ---
 
 ## ✨ Key Features
 
-- 🎓 Unified platform for college search and comparison  
-- 🤖 AI-powered college recommendation system  
-- 💬 Integrated chatbot for instant student query resolution  
-- 📄 Automated document verification workflow  
-- 🔐 Secure backend ensuring safe data handling  
-- 🖥️ User-friendly and responsive web interface  
+- 👤 Secure user authentication for students and administrators  
+- 📝 Subject-wise online examinations  
+- ⚙️ Automated question paper generation  
+- 📊 Instant evaluation and result display  
+- 📈 Score tracking and performance monitoring  
+- 🖥️ Simple, responsive, and user-friendly interface  
 
 ---
 
 ## 🛠️ Technology Stack
 
-- 🌐 **Frontend:** HTML, CSS, JavaScript, Bootstrap  
-- ⚙️ **Backend:** PHP  
-- 🗄️ **Database:** MySQL  
-- 🖥️ **Server:** Apache (XAMPP)
+- **Frontend:** HTML, CSS, JavaScript  
+- **Backend:** PHP  
+- **Database:** MySQL  
+- **Server:** Apache (XAMPP)
 
 ---
 
 ## ⚙️ Setup & Installation
 
-1. Download or clone the project repository.
-2. Move the project folder to the `xampp/htdocs` directory.
-3. Open **phpMyAdmin** and create a new database (e.g., `eduvise`).
+1. Download or clone the repository.
+2. Copy the project folder into:
+3. Open **phpMyAdmin** and create a new database (e.g., `testify`).
 4. Import the provided SQL file into the database.
-5. Update database credentials in `dbConnection.php` if required.
-6. Start **Apache** and **MySQL** services from XAMPP.
-7. Open a browser and run the project using: 
+5. Update database credentials in `dbConnection.php` if required:
+```php
+$conn = mysqli_connect("localhost", "root", "", "testify");
 
----
+🎯 Use Case
 
-## 🎯 Use Case
+Testify helps institutions and educators to:
 
-EduVise assists students by:
-- Exploring multiple colleges from a single platform  
-- Receiving intelligent, AI-based college recommendations  
-- Reducing manual effort in admission planning and decision-making  
+Conduct online exams efficiently
 
----
+Eliminate manual evaluation errors
 
-## 🚀 Future Enhancements
+Provide instant feedback and results to students
 
-- 🔹 Advanced ML-driven recommendation models  
-- 🔹 Role-based authentication for students and administrators  
-- 🔹 Integration with official university admission portals  
-- 🔹 Analytics dashboard for institutions and administrators  
+Manage examinations in a structured and scalable way
 
----
+🚀 Future Enhancements
 
-## 👨‍💻 Author
+Role-based access control (Admin / Student)
 
-**Ayush Pawar**  
-Computer Science Engineering Student  
+Timer-based examinations
 
----
+Question randomization for enhanced security
 
-## 📌 Note
+Analytics dashboard for exam performance insights
 
-This project is developed for **academic and learning purposes**, demonstrating full-stack web development and AI-integrated system design concepts. 
+Integration with email or SMS notifications
+
+👨‍💻 Author
+
+Ayush Pawar
+Computer Science Engineering Student
+
+📌 Note
+
+This project is developed for academic and learning purposes, demonstrating web development and database-driven application design.
